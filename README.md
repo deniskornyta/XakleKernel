@@ -7,43 +7,43 @@
 
 ---
 
-## 🚀 Проєкт (About)
+## 🚀 About
 
-**XakleKernel** — це мінімалістичне навчальне ядро операційної системи, яке завантажується безпосередньо «на залізо» (немає хост-ОС на зразок Windows чи Linux). Воно підтримує стандарт Multiboot, ініціалізує захищений режим процесора та виводить кольоровий текст через прямий доступ до відеопам'яті VGA (`0xB8000`).
-
----
-
-## 📂 Структура репозиторію (Repository Structure)
-
-- [`kernel.cpp`](kernel.cpp) — Головна логіка ядра на C++ (ініціалізація VGA тексту та виведення привітання).
-- [`boot.asm`](boot.asm) — Асемблерний завантажувач (Multiboot заголовки та ініціалізація стека).
-- [`linker.ld`](linker.ld) — Лінкер-скрипт пам'яті (розміщення ядра на адресі `1MB`).
+**XakleKernel** is a minimalist, educational operating system kernel that boots directly on bare-metal hardware (without any host OS like Windows or Linux). It implements the Multiboot standard, initializes the CPU protected mode, and outputs colorful text directly to the VGA video memory buffer (`0xB8000`).
 
 ---
 
-## 🛠️ Як зібрати та запустити (Build & Run)
+## 📂 Repository Structure
 
-Для збірки вам знадобиться крос-компілятор (наприклад, `i686-elf-gcc` / `nasm`) та емулятор **QEMU**:
+- [`kernel.cpp`](kernel.cpp) — Main kernel logic in C++ (VGA text mode initialization and welcome banner).
+- [`boot.asm`](boot.asm) — Assembly bootloader stub (Multiboot header and stack setup).
+- [`linker.ld`](linker.ld) — Memory linker script (places the kernel at the `1MB` physical address).
 
-1. Зберіть завантажувач за допомогою NASM:
+---
+
+## 🛠️ Build & Run
+
+To build this project, you will need a cross-compiler (such as `i686-elf-gcc` / `nasm`) and the **QEMU** emulator:
+
+1. Assemble the bootloader using NASM:
    ```bash
    nasm -f elf32 boot.asm -o boot.o
    ```
-2. Скомпілюйте ядро на C++:
+2. Compile the C++ kernel:
    ```bash
    i686-elf-g++ -c kernel.cpp -o kernel.o -ffreestanding -O2 -Wall -Wextra
    ```
-3. Зілінкуйте ядро за допомогою скрипта:
+3. Link the kernel using the linker script:
    ```bash
    i686-elf-ld -T linker.ld -o xakle_kernel.bin boot.o kernel.o -nostdlib
    ```
-4. Запустіть в QEMU:
+4. Run in QEMU:
    ```bash
    qemu-system-i386 -kernel xakle_kernel.bin
    ```
 
 ---
 
-## 📜 Ліцензія (License)
+## 📜 License
 
-Цей проєкт поширюється під ліцензією [MIT](LICENSE). Ви можете вільно використовувати, змінювати та поширювати код у навчальних чи власних цілях.
+This project is licensed under the [MIT License](LICENSE). You are free to use, modify, and distribute this code for educational or personal purposes.
